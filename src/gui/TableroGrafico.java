@@ -11,6 +11,15 @@ public class TableroGrafico extends JPanel {
     private boolean gameOver = false;
     private int lineasEliminadas = 0;
 
+    // --- NUEVO MÉTODO DE REINICIO ---
+    public void reiniciar() {
+        matriz = new int[20][10];
+        lineasEliminadas = 0;
+        gameOver = false;
+        if (!esOponente) generarNuevaPieza();
+        repaint();
+    }
+
     public TableroGrafico(boolean esOponente) {
         this.esOponente = esOponente;
         this.setPreferredSize(new Dimension(300, 600));
@@ -124,8 +133,8 @@ public class TableroGrafico extends JPanel {
                 sb.append(matriz[i][j]).append(",");
             }
         }
-        sb.append(lineasEliminadas).append(","); // Agregamos línea
-        sb.append(gameOver); // Enviamos si perdimos para que el rival sepa que ganó
+        sb.append(lineasEliminadas).append(","); 
+        sb.append(gameOver); 
         return sb.toString();
     }
 
@@ -148,19 +157,16 @@ public class TableroGrafico extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         
-        // Rejilla de fondo
         g.setColor(new Color(210, 200, 175));
         for (int i = 0; i <= 10; i++) g.drawLine(i * 30, 0, i * 30, 600);
         for (int i = 0; i <= 20; i++) g.drawLine(0, i * 30, 300, i * 30);
 
-        // Bloques fijados
         for (int i = 0; i < 20; i++) {
             for (int j = 0; j < 10; j++) {
                 if (matriz[i][j] != 0) dibujarBloque(g, j, i, matriz[i][j]);
             }
         }
 
-        // Pieza activa
         if (piezaActiva != null) {
             int[][] f = piezaActiva.getForma();
             for (int i = 0; i < f.length; i++) {
@@ -170,7 +176,6 @@ public class TableroGrafico extends JPanel {
             }
         }
 
-        // Capa visual de Game Over
         if (gameOver) {
             g.setColor(new Color(0, 0, 0, 150));
             g.fillRect(0, 0, getWidth(), getHeight());
